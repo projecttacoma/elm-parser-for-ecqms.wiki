@@ -2,6 +2,7 @@ The CQL authoring language standard provides measure developers with tools to cr
 
 ![image](https://user-images.githubusercontent.com/8173551/234939289-4d40cb6c-e23a-434f-9f58-ff777145d00b.jpeg)
 
+# Parsing Data Types and Elements from ELM/CQL
 
 This specific measure is looking for all female patients from the ages of 24-64 with a “Qualifying Encounter”. The measure developer uses CQL to further specify that “Qualifying Encounters” are data entries with the data type of “Encounter” and codes from the “Office Visit” and “Telephone Visit” value sets. The measure developer also specifies that they are not looking for all encounters, just ones that finished during the “Measurement Period.”
 
@@ -49,3 +50,11 @@ The output of the ELM parser is a CSV file in the format shown in the figure bel
 <img width="362" alt="image" src="https://user-images.githubusercontent.com/8173551/234940193-72701501-b56c-4313-9006-2f3c3802658d.png">
 
 The resulting CSV can be used to quantify the use of specific data classes and elements for a given set of measures. This information can then be used to better understand how specific IGs and Profiles are being used.
+
+# Application of the QDM to QI-Core map
+
+For the QDM-encoded eCQMs, after using the ELM parser to get the QDM data elements, we used the QDM to QI-Core mapping and analyzed the outputs. The figure below shows an example from a QDM-encoded eCQM. In this example, the eCQM is using the QDM DataType “Encounter, Performed” which is mapped to the “qicore-encounter”.  The logic in the eCQM also uses the encounter’s “relevantPeriod” to constrain the encounter to a specific measurement period.
+
+<img width="360" alt="image" src="https://user-images.githubusercontent.com/8173551/234940773-b270d599-2bf9-46db-bd7b-1aab202b2233.png">
+
+As a result of parsing this QDM-encoded eCQM and applying the QDM to QI-Core mapping, we can infer what profiles and elements are expected to be used in QI-Core encoded measures. In the example above, we would expect that a QI-Core version of this measure will require the “qicore-encounter” profile as well as the “status”, “type”, and “period” elements.
